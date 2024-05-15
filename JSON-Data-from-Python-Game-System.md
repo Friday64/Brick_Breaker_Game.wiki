@@ -1,0 +1,40 @@
+In order for the JavaScript front-end interface to interact with the PyGame system, there needs to be a kind of interface of data that is passed between the web server and the Python (back end) system. Below is an outline of what should be included in this data:
+
+```JSON
+{
+    "game_data": {
+        "balls": [
+            {
+                "color": "red",
+                "position": {
+                    "x": 0,
+                    "y": 0
+                }
+            }
+        ],
+        "paddles": [
+            {
+                "position": {
+                    "x": 0,
+                    "y": 0
+                }
+            }
+        ],
+        "blocks": [
+            {
+                "color": "red",
+                "position": {
+                    "x": 0,
+                    "y": 0
+                },
+                "status": "alive"
+            }
+        ],
+        "score": 0
+    }
+}
+```
+
+This data is what is going to be written and read from the python back-end to the web server, which will get passed to the front end (webpage interface)
+
+This data will most likely be passed back and forth over WebSockets or potentially some other more lightweight system since based on this approach the data is going to have to be passed back and forth for every frame. We may have to think of a different way if performance becomes and issue.
